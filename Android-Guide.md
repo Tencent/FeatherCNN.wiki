@@ -26,7 +26,8 @@ In the following, we illustrate necessary steps to add models and libraries to t
 - Add `-fopenmp` flag for the project in case link errors.
 - Add `abiFilters` to tell Android Studio only compile supported ABIs. 
 
-![android-guide-edit-gradle.png](/uploads/7D68FB8BA9FB41F38C24AD0ED058AF23/android-guide-edit-gradle.png)
+[[/Images/android-guide/android-guide-edit-gradle.png]]
+
 Your project should be able to build with FeatherCNN now.
 
 ### Add model to the resources
