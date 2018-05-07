@@ -1,7 +1,7 @@
 # FeatherCNN 
 
-[![license](http://img.shields.io/badge/license-BSD3-blue.svg?style=flat)](http://git.code.oa.com/haidonglan/Feather-dev/blob/master/LICENSE)
-[![Release Version](https://img.shields.io/badge/release-0.1.0-red.svg)](http://git.code.oa.com/haidonglan/Feather-dev)
+[![license](http://img.shields.io/badge/license-BSD3-blue.svg?style=flat)](https://github.com/Tencent/FeatherCNN/blob/master/LICENSE)
+[![Release Version](https://img.shields.io/badge/release-0.1.0-red.svg)](https://github.com/Tencent/FeatherCNN)
 
 ## Introduction
 
@@ -48,8 +48,11 @@ An example:
 ```
 
 ## Detailed Instructions for iOS/Android/Linux
-[**Build From Source**](http://git.code.oa.com/haidonglan/Feather-dev/wikis/Build-From-Source)
-[**iOS Guide**](http://git.code.oa.com/haidonglan/Feather-dev/wikis/iOS-Guide)
+
+[**Build From Source**](https://github.com/Tencent/FeatherCNN/wikis/Build-From-Source)
+
+[**iOS Guide**](https://github.com/Tencent/FeatherCNN/wikis/iOS-Guide)
+
 [**Android Guide**](http:B//git.code.oa.com/haidonglan/Feather-dev/wikis/Android-Guide)
 
 ## Usage
@@ -58,7 +61,7 @@ An example:
 
 FeatherCNN accepts Caffemodels. It merges the structure file (.prototxt) and the weight file (.caffemodel) into a single binary model (.feathermodel).The convert tool requires protobuf, but you don't need them for the library. 
 
-[**Model Convert Guide**](http://git.code.oa.com/haidonglan/Feather-dev/wikis/Model-Convert-Guide).
+[**Model Convert Guide**](https://github.com/Tencent/FeatherCNN/wikis/Model-Convert-Guide).
 
 ### Runtime Interfaces
 
@@ -81,4 +84,4 @@ forward_net.ExtractBlob(PTR_TO_YOUR_OUTPUT_BUFFER, BLOB_NAME);
 ```
 
 ## Performance Benchmarks
-We have tested FeatherCNN on a bunch of devices, see [**this page**](http://git.code.oa.com/haidonglan/Feather-dev/wikis/Benchmarks) for details.
+We have tested FeatherCNN on a bunch of devices, see [**this page**](https://github.com/Tencent/FeatherCNN/wikis/Benchmarks) for details.
