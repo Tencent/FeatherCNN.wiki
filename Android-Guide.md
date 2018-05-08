@@ -1,6 +1,6 @@
 # Use FeatherCNN in an Android Studio Project
 
-This is an example for beginners to use FeatherCNN in Android Studio 3.1. We start with a blank project which checked "**C++ support**". Current version Android Studio will generate a project using Gradle and CMake. For the Android.mk case, please refer to [**this site**](https://developer.android.com/ndk/guides/prebuilts).
+This is a beginners' example to use FeatherCNN in Android Studio 3.1. We start with a blank project which checked "**C++ support**". Android Studio will generate a project using Gradle and CMake. For the Android.mk case, please refer to [**this site**](https://developer.android.com/ndk/guides/prebuilts).
 In the following, we illustrate necessary steps to add models and libraries to the project.
 
 ### Add library to the project
