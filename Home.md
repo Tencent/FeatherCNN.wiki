@@ -1,4 +1,4 @@
-# FeatherCNN 
+<img width="420"  src="https://github.com/Tencent/FeatherCNN/wiki/Images/logo.png"/>
 
 ## Introduction
 
