@@ -5,7 +5,7 @@ This is an example to show how to extend FeatherCNN by adding a new user-defined
 Given c input channels, Filter layer is defined to filter m (m<=c) input channels as the output channels. The weights for this layer is consisted with c float numbers, which will contain m 1s, and all the rest will be 0s.  
 
 ### Prepare User Defined Network.
-    Define your layers in Caffe and train to get the weights in caffemodel. Finally get your user.protocol, user.caffemodel Ready. 
+    Define your layer in Caffe (.prototxt) and train to get the weights in caffemodel. Finally get the user.protocol, user.caffemodel Ready. 
 
 ### Prerequisites 
 - Install protobuf first.
