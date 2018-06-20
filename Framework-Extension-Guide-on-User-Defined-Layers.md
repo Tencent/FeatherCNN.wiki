@@ -1,4 +1,4 @@
-# Framework Extension Guide on User Defined Layer Support
+# Framework Extension Guide on User Defined Layers
 
 This is an example to show how to extend FeatherCNN by adding a new user-defined layer or new implementation for exist layer. In the following, we illustrate necessary steps to show how we extend FeatherCNN to support an user-defined filter Layer. 
 
