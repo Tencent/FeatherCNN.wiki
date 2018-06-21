@@ -3,8 +3,10 @@
 This is an example to show how to test FeatherCNN on Android devices with a Ubuntu 16.04 desktop using adb tool. In the following, we illustrate necessary steps to show how it works. 
 
 ### Prerequisites 
-- Install adb tools
+- Install g++/gcc cross compiler and adb tools
 ```
+  sudo apt-get install gcc-aarch64-linux-gnu
+  sudo apt-get install g++-aarch64-linux-gnu
   sudo apt-get install android-tools-adb
 ```
 
