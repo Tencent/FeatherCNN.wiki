@@ -15,7 +15,7 @@ We evaluate performance with VGG16, GoogleNet(Inception-V1), ResNet50, Mobilenet
 
 -Benchmarking FeatherCNN with F(6x6,3x3) on VGG16 with 5 devices and other AI chips.
 
-|Devices | 1 | 2  |4  |8 | GPU |
+|Devices\Cores | 1 | 2  |4  |8 | GPU |
 |---|---:|---:|---:|---:|---:|
 |S8        | 925  |630   | 489     |  615|   | 	 
 |IP7       | 374  | 284  | 	   |     |   | 	  
