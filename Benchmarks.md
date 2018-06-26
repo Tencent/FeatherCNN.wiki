@@ -22,8 +22,8 @@ We evaluate performance with VGG16, GoogleNet(Inception-V1), ResNet50, Mobilenet
 |D05       | 755  |399   |  226    | 149 |   |  
 |FT1500A   | 1769 | 1020 | 639     | 444 |   | 	  
 |RK3399    | 1673 |1420   |         |     |   | 	  
-|TF lite on IP7  | |     |  905   |      |   | 	 
-|ACL on RK3399   | |     | 4103   |      |1645   |  	
+|TensorFlow lite on IPhone7  | |     |  905   |      |   | 	 
+|ARM CL on RK3399   | |     | 4103   |      |1645   |  	
 |TVM on RK3399   | |     | -      |      | 1293  | 	
 |Intel Movidius  | |     | 812*    |      |       |  
 |Cambricon 1A    | |     | 100#   |      |       |
