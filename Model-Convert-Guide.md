@@ -4,6 +4,9 @@ FeatherCNN has its own model format, so it requires converting pre-trained model
 we will add support to models train with other tools in the near future.
 This guide is only for Ubuntu, we demonstrate in a freshly installed Ubuntu 18.04.
 
+## Note
+If your model is trained with early version of Caffe (like those models hosted in [**Model-Zoo**](https://github.com/BVLC/caffe/wiki/Model-Zoo)), this tool is incapable to convert the layers. In this case, you should first upgrade the caffemodel with the official tools `upgrade_net_proto_text` and `upgrade_net_proto_binary`, these tools should come with caffe when install with apt-get.
+
 ## Building converting tools
 - Enter the tools folder.
 - Install protobuf (dependency for caffemodel), see [**Google's official installation guide**](https://github.com/google/protobuf/blob/master/src/README.md). Our conversion tool also requires `pkg-config` to build.
