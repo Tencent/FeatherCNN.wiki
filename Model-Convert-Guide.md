@@ -6,6 +6,10 @@ This guide is only for Ubuntu, we demonstrate in a freshly installed Ubuntu 18.0
 
 ## Note
 If your model is trained with early version of Caffe (like those models hosted in [**Model-Zoo**](https://github.com/BVLC/caffe/wiki/Model-Zoo)), this tool is incapable to convert the layers. In this case, you should first upgrade the caffemodel with the official tools `upgrade_net_proto_text` and `upgrade_net_proto_binary`, these tools should come with caffe when install with apt-get.
+```
+upgrade_net_proto_text net_deploy_old.prototxt net_deploy_upgrade.prototxt
+upgrade_net_proto_binary net_deploy_old.caffemodel net_deploy_upgrade.caffemodel
+```
 
 ## Building converting tools
 - Enter the tools folder.
