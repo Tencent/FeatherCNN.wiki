@@ -5,7 +5,7 @@ we will add support to models train with other tools in the near future.
 This guide is only for Ubuntu, we demonstrate in a freshly installed Ubuntu 18.04.
 
 ## Note
-If your model is trained with early version of Caffe (like those models hosted in [**Model-Zoo**](https://github.com/BVLC/caffe/wiki/Model-Zoo)), this tool is incapable to convert the layers. In this case, you should first upgrade the caffemodel with the official tools `upgrade_net_proto_text` and `upgrade_net_proto_binary`, these tools should come with caffe when install with apt-get.
+If your model is trained with early version of Caffe (like those models hosted in [**Model-Zoo**](https://github.com/BVLC/caffe/wiki/Model-Zoo)), this tool is incapable to convert the layers. In this case, you should first upgrade prototxt and caffemodel with the official tools `upgrade_net_proto_text` and `upgrade_net_proto_binary` using the following commands, these two tools should come with caffe when install with apt-get.
 ```
 upgrade_net_proto_text net_deploy_old.prototxt net_deploy_upgrade.prototxt
 upgrade_net_proto_binary net_deploy_old.caffemodel net_deploy_upgrade.caffemodel
