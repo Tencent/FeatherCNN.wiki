@@ -113,7 +113,7 @@ As ARM has a unique big.little archtecture for energy saving, to evaluate the ad
 
 
 ### TX2 (2 big and 4 little cores, big.little architecture)
-
+#### FeatherCNN 
 |Network| 1 | 2  |1  | 2 | 4 | all  |
 |---|---:|---:|---:|---:|---:|---|
 |[VGG16]        | 1325 | 706  | 2540     |1507 | 1226  |  844  |
