@@ -112,7 +112,7 @@ As ARM has a unique big.little archtecture for energy saving, to evaluate the ad
 #### 3.3 Caffe2 + Eigen 
 
 
-#### TX2 (2 big and 4 little cores, big.little architecture)
+### TX2 (2 big and 4 little cores, big.little architecture)
 
 |Network| 1 | 2  |1  | 2 | 4 | all  |
 |---|---:|---:|---:|---:|---:|---|
@@ -125,3 +125,12 @@ As ARM has a unique big.little archtecture for energy saving, to evaluate the ad
 
 
 #### Caffe2 + NNPACK 
+|Network| 1 | 2  |1  | 2 | 4 | all  |
+|---|---:|---:|---:|---:|---:|---|
+|[VGG16]        | x  | x  | -     |- | -  |  -  |
+|[GoogleNet]    | x  | x | -       |-  |  -  |  -  |
+|[Resnet-50]    | x  | x  | -     | -  |-   | -   | 
+|[squeezenet]   | x  | x  |x       | -   | -   |  -  |
+|[mobilenet]    | x |  x   | x      | - | -    |  -   |
+|[densenet-121] | - | -    | -         | - |   -    |  -   |
+
