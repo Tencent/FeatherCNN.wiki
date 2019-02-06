@@ -1,8 +1,12 @@
 # Benchmarks
+## Arm Architectures -- Cellphones, Servers and Embedded boards
 
-We evaluate performance with VGG16, GoogleNet(Inception-V1), ResNet50, Mobilenet, Squeezenet and densenet-121 respectively, on the following 5 ARM devices and make a bare-metal comparison with other AI chips. Note that all the following timeusage is measured in microseconds (ms). 
+### Test bed settings
+We evaluate performance with 5 widely-used standard models: VGG16, GoogleNet(Inception-V1), ResNet50, MobileNet, SqueezeNet and DenseNet-121, respectively. Our test bed 6 different ARM devices, including 2 cellphones, 2 server-class processors and 2 embedded dev boards, whose specifications can be found in the following table. All results are averaged from 20 consecutive runs and measured in milliseconds. 
 
-|Device|Processor|\#CPUs @ Clock Speed|CPU Arch.|Memory (ms)| OS | SOC Power|
+**Table1: Specifications**
+
+|Device|Processor|\#CPUs @ Clock Speed|CPU Arch.|Memory (MB)| OS | SOC Power|
 |---|---:|---:|---:|---:|---:|---|
 |Samsung S8   | Snapdragon 835   | 4 @ 2.45Ghz + 4 @ 1.90GHz | Kryo       |  4GB   | Android 7.0  | ~5W   |  
 |iPhone 7 | A10 Fusion       | 2 @ 2.34Ghz + 2 @ 1.05GHz | Hurricane  |  2GB   | iOS 11.1     | ~5W   |
@@ -11,73 +15,71 @@ We evaluate performance with VGG16, GoogleNet(Inception-V1), ResNet50, Mobilenet
 |RK3399      | RK3399           | 2 @ 1.8Ghz + 4 @ 1.40GHz  | Cortex-A72 |  2GB   | Debian       | 6.05W |
 |Raspberry Pi3      | Broadcom BCM2837  | 4 @ 1.2Ghz               | Cortex-A53 |  1GB   | Ubuntu 16.04 | ~5W   |
 
+### VGG-16 end-to-end benchmark
 
+The VGG series models run through many unit-stride 3x3 convolution layers (operators), therefore can be perfectly accelerated by the Winograd algorithm. We use VGG-16 as inference model to evaluate 3x3s1 performance.
 
--Benchmarking FeatherCNN with F(6x6,3x3) on VGG16 with 5 devices and other AI chips.
+**Table1: Avg. inference time (ms) on Arm-based CPUs.**
 
 |Devices\Cores | 1 | 2  |4  |8 | GPU |
 |---|---:|---:|---:|---:|---:|
-|S8        | 925  |630   | 489     |  615|   | 	 
-|IP7       | 374  | 284  | 	   |     |   | 	  
-|D05       | 755  |399   |  226    | 149 |   |  
-|FT1500A   | 1769 | 1020 | 639     | 444 |   | 	  
+|Galaxy S8        | 925  |630   | 489     |  |   | 	 
+|iPhone 7       | 374  | 284  | 	   |     |   | 	  
+|Huawei D05       | 755  |399   |  226    | 149 |   |  
+|Phytium FT1500A   | 1769 | 1020 | 639     | 444 |   | 	  
 |RK3399    | 1673 |1420   |         |     |   | 	  
-|TensorFlow lite on IPhone7  | |     |  905   |      |   | 	 
-|ARM CL on RK3399   | |     | 4103   |      |1645   |  	
+|TensorFlow lite on iPhone7  | |    905 |    |      |   | 	 
+|ACL on RK3399   | |     | 4103   |      |1645   |  	
 |TVM on RK3399   | |     | -      |      | 1293  | 	
-|Intel Movidius  | |     | 812*    |      |       |  
-|Cambricon 1A    | |     | 100#   |      |       |
-* Intel Movidius is a DSP accelerator with precision of FT16.
-* Cambricon 1A (NPU) uses 100ms with normalmodel (FT16), and 50ms with sparsemodel. 
+|Intel Movidius*  | |     | 812    |      |       |  
+* Intel Movidius operates at FP16 precision.
+
+### VGG-16 layer-by-layer benchmark
+We conduct layer-by-layer benchmarks on Samsung S8 and iPhone 7 along with NNPACK.
+We benchmark three FeatherCNN methods: img2col GEMM and Winograd F(2x2,3x3)/F(6x6,3x3), and also NNPACK F(6x6,3x3).
 
 
-To contrast, we have also tested multiple other libraries on the same devices as baseline, including `Caffe + OpenBLAS`, `Caffe2 + Eigen` and `Caffe2 + NNPACK`.
 
 ## 1. Huawei D05 Server (64-core, dual sockets)
-To evaluated the scalabiltiy of state-of-art CNN inference tools, Huawei D05 Server is a domestically made many-core arm server with 64 arm A72 cores. All these 64 cores are inter-connected with a token-ring network.
+To evaluate the scalabiltiy of state-of-art CNN inference tools, Huawei D05 Server is a domestically made many-core arm server with 64 arm A72 cores. All these 64 cores are inter-connected with a token-ring network.
 
 #### 1.1 FeatherCNN-F(2x2,3x3)
 |Network| 1 | 2  |4  |8 | 16 | 32 | 64 | 
 |---|---:|---:|---:|---:|---:|---:|---|
-|[VGG16]        | 1333 | 697  | 385      | 218 |157   | 117  |  102  |
-|[GoogleNet]    | 333	| 210 | 154	 |125  |126   |151   | 230   |
-|[Resnet-50]    | 573  | 356  | 187      | 117 | 104  | 65   | 194   |
-|[squeezenet]   | 149  |79    |	44       |28	|29   |35    | 67    |
-|[mobilenet]    | 124  | 70   | 42	 | 36  | 34   |	52   |	76   |
-|[densenet-121] | 517  |273   | 156      |98   | 113  | 160  | 331   |
+|VGG-16        | 1333 | 697  | 385      | 218 |157   | 117  |  102  |
+|GoogleNet    | 333	| 210 | 154	 |125  |126   |151   | 230   |
+|ResNet-50    | 573  | 356  | 187      | 117 | 104  | 65   | 194   |
+|SqueezeNet   | 149  |79    |	44       |28	|29   |35    | 67    |
+|MobileNet    | 124  | 70   | 42	 | 36  | 34   |	52   |	76   |
+|DenseNet-121 | 517  |273   | 156      |98   | 113  | 160  | 331   |
 
 
 #### 1.2 Caffe + OpenBLAS
 
-|Network| 1 | 2  |4  |8 | 16 | 32 | 64 | speedup | 
+|Network| 1 | 2  |4  |8 | 16 | 32 | 64 | FeatherCNN Speedup | 
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-|[VGG16]        | 3329 | 2227 |	1443 | 1108| 1137|2109  |   3721|  10.86 |
-|[GoogleNet]    | 1028 | 929  | 861	 | 831 | 822 | 848  | 857 |  13.7|
-|[Resnet-50]    | 728  | 490  |	347	 | 278 | 252 | 346  | 365 |  3.88|
-|[squeezenet]   | 190  | 127  |	92   | 76  | 74  | 84   | 92  |      1.68|
-|[mobilenet]    | 211  | 166  | 146  | 139 | 137 | 153  | 184 |     4.03 |
-|[densenet-121] | 865  | 593  | 438	 | 373 | 354 | 655  | 856 |  3.08|
+|VGG-16        | 3329 | 2227 |	1443 | 1108| 1137|2109  |   3721|  10.86 |
+|GoogleNet     | 1028 | 929  | 861	 | 831 | 822 | 848  | 857 |  13.7|
+|Resnet-50     | 728  | 490  |	347	 | 278 | 252 | 346  | 365 |  3.88|
+|SqueezeNet    | 190  | 127  |	92   | 76  | 74  | 84   | 92  |      1.68|
+|MobileNet     | 211  | 166  | 146  | 139 | 137 | 153  | 184 |     4.03 |
+|DenseNet-121  | 865  | 593  | 438	 | 373 | 354 | 655  | 856 |  3.08|
 
-`speedup` is caculated with the minimum time usage of the given tool divided by the minimum time usage of FeatherCNN over all cores.
 
 #### 1.3 Caffe2 + Eigen 
 
 |Network| 1 | 2  |4  |8 | 16 | 32 | 64 | speedup | 
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-|[VGG16]        | 3267 | 2173 |	1550	 | 1310|1385 | 	1323 |	1401 | 12.84 |
-|[GoogleNet]    | 351  | 347  |	267      | 306 | 894 | 	2422 | 3938  |   4.45|
-|[Resnet-50]    | 869  | 549  |	374	 | 262 | 149 | 	355  | 724 |     2.29|
-|[squeezenet]   | 91   | 65   |	55       | 87  | 221 |  628  | 723 |     1.25|
-|[mobilenet]    | 174  | 139  | 110      | 90  | 110 | 	171  |	592 |    2.65|
-|[densenet-121] | x    | x    | x        |x    |x   | x   | x   |    x|
-
-` x ` means caffe2+eigen can not successfully implement densenet-121 network. 
-
+|VGG-16        | 3267 | 2173 |	1550	 | 1310|1385 | 	1323 |	1401 | 12.84 |
+|GoogleNet    | 351  | 347  |	267      | 306 | 894 | 	2422 | 3938  |   4.45|
+|Resnet-50    | 869  | 549  |	374	 | 262 | 149 | 	355  | 724 |     2.29|
+|SqueezeNet   | 91   | 65   |	55       | 87  | 221 |  628  | 723 |     1.25|
+|MobileNet    | 174  | 139  | 110      | 90  | 110 | 	171  |	592 |    2.65|
 
 
 ## 2. RK3399 (2 big and 4 little cores, big.little architecture)
 
-As ARM has a unique big.little archtecture for energy saving, to evaluate the adaptation of schduling algortihm and blocking strategies with this big.little archtecture, RK3399 is selected as an widely used embeded developing board for testing. RK3399 has 2 big cores with 1.8GHz, and 4 little cores with 1.4GHz. 
+As ARM has a unique big.little architecture for energy saving, to evaluate the adaptation of schduling algortihm and blocking strategies with this big.little archtecture, RK3399 is selected as an widely used embeded developing board for testing. RK3399 has 2 big cores with 1.8GHz, and 4 little cores with 1.4GHz. 
 
 #### 2.1 FeatherCNN
 
