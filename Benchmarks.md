@@ -17,7 +17,7 @@ We evaluate performance with 5 widely-used standard models: VGG16, GoogleNet(Inc
 
 ### VGG-16 end-to-end benchmark
 
-The VGG series models run through many unit-stride 3x3 convolution layers (operators), therefore can be perfectly accelerated by the Winograd algorithm. We use VGG-16 as inference model to evaluate 3x3s1 performance.
+The VGG series models run through many unit-stride 3x3 convolution layers (operators), therefore can be perfectly accelerated by the Winograd algorithm. We use VGG-16 as reference model to evaluate our Winograd implementation performance.
 
 **Table1: Avg. inference time (ms) on Arm-based CPUs.**
 
