@@ -2,7 +2,7 @@
 ## Arm Architectures -- Cellphones, Servers and Embedded boards
 
 ### Test bed settings
-We evaluate performance with 5 widely-used standard models: VGG16, GoogleNet(Inception-V1), ResNet50, MobileNet, SqueezeNet and DenseNet-121, respectively. Our test bed 6 different ARM devices, including 2 cellphones, 2 server-class processors and 2 embedded dev boards, whose specifications can be found in the following table. All results are averaged from 20 consecutive runs and measured in milliseconds. 
+We evaluate performance with 5 widely-used standard models: VGG16, GoogleNet (Inception-V1), ResNet50, MobileNet, SqueezeNet and DenseNet-121, respectively. Our test bed has 6 different ARM devices, including 2 cellphones, 2 server-class processors and 2 embedded dev boards, whose specifications can be found in the following table. All results are averaged from 20 consecutive runs and measured in milliseconds. 
 
 **Table1: Specifications**
 
@@ -39,11 +39,11 @@ We conduct layer-by-layer benchmarks on Samsung S8 and iPhone 7 along with NNPAC
 We benchmark three FeatherCNN methods: img2col GEMM and Winograd F(2x2,3x3)/F(6x6,3x3), and also NNPACK F(6x6,3x3).
 
 
+### Thread Scalability on many-core Arm servers
 
-## 1. Huawei D05 Server (64-core, dual sockets)
-To evaluate the scalabiltiy of state-of-art CNN inference tools, Huawei D05 Server is a domestically made many-core arm server with 64 arm A72 cores. All these 64 cores are inter-connected with a token-ring network.
+We test thread scalability on a dual-socket Huawei D05 server. This server equips with 64 Cortex-A72 cores integrated in two Hi1616 SOCs. The cores are connected via token-rings on each SOC. Every two cores share their L2 cache. We are told that the L2 cache bandwidth is insufficient for two concurrent cores. Therefore, peak performance usually comes at 32 threads. We have tested our work, Caffe + OpenBLAS and Caffe2 + Eigen. The test was finished by the end of 2017, performance may change a lot after that time. The FeatherCNN speedup is calculated by dividing peak performance achieved at any thread numbers.
 
-#### 1.1 FeatherCNN-F(2x2,3x3)
+**FeatherCNN-F(2x2,3x3)**
 |Network| 1 | 2  |4  |8 | 16 | 32 | 64 | 
 |---|---:|---:|---:|---:|---:|---:|---|
 |VGG-16        | 1333 | 697  | 385      | 218 |157   | 117  |  102  |
@@ -54,7 +54,7 @@ To evaluate the scalabiltiy of state-of-art CNN inference tools, Huawei D05 Serv
 |DenseNet-121 | 517  |273   | 156      |98   | 113  | 160  | 331   |
 
 
-#### 1.2 Caffe + OpenBLAS
+**Caffe + OpenBLAS**
 
 |Network| 1 | 2  |4  |8 | 16 | 32 | 64 | FeatherCNN Speedup | 
 |---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -66,9 +66,9 @@ To evaluate the scalabiltiy of state-of-art CNN inference tools, Huawei D05 Serv
 |DenseNet-121  | 865  | 593  | 438	 | 373 | 354 | 655  | 856 |  3.08|
 
 
-#### 1.3 Caffe2 + Eigen 
+**Caffe2 + Eigen**
 
-|Network| 1 | 2  |4  |8 | 16 | 32 | 64 | speedup | 
+|Network| 1 | 2  |4  |8 | 16 | 32 | 64 | FeatherCNN Speedup | 
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 |VGG-16        | 3267 | 2173 |	1550	 | 1310|1385 | 	1323 |	1401 | 12.84 |
 |GoogleNet    | 351  | 347  |	267      | 306 | 894 | 	2422 | 3938  |   4.45|
@@ -76,6 +76,7 @@ To evaluate the scalabiltiy of state-of-art CNN inference tools, Huawei D05 Serv
 |SqueezeNet   | 91   | 65   |	55       | 87  | 221 |  628  | 723 |     1.25|
 |MobileNet    | 174  | 139  | 110      | 90  | 110 | 	171  |	592 |    2.65|
 
+### Performance on embedded systems
 
 ## 2. RK3399 (2 big and 4 little cores, big.little architecture)
 
