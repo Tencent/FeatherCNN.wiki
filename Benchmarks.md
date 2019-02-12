@@ -2,7 +2,7 @@
 ## Arm Architectures -- Cellphones, Servers and Embedded boards
 
 ### Test bed settings
-We evaluate performance with 5 widely-used standard models: VGG16, GoogleNet (Inception-V1), ResNet50, MobileNet, SqueezeNet and DenseNet-121, respectively. Our test bed has 6 different ARM devices, including 2 cellphones, 2 server-class processors and 2 embedded dev boards, whose specifications can be found in the following table. All results are averaged from 20 consecutive runs and measured in milliseconds. 
+We evaluate performance with 5 widely-used standard models: VGG-16, GoogleNet (Inception-V1), ResNet-50, MobileNet, SqueezeNet and DenseNet-121, respectively. Our test bed has 6 different ARM devices, including 2 cellphones, 2 server-class processors and 2 embedded dev boards, whose specifications can be found in the following table. All results are averaged from 20 consecutive runs and measured in milliseconds. 
 
 **Table1: Specifications**
 
@@ -44,6 +44,7 @@ We benchmark three FeatherCNN methods: img2col GEMM and Winograd F(2x2,3x3)/F(6x
 We test thread scalability on a dual-socket Huawei D05 server. This server equips with 64 Cortex-A72 cores integrated in two Hi1616 SOCs. The cores are connected via token-rings on each SOC. Every two cores share their L2 cache. We are told that the L2 cache bandwidth is insufficient for two concurrent cores. Therefore, peak performance usually comes at 32 threads. We have tested our work, Caffe + OpenBLAS and Caffe2 + Eigen. The test was finished by the end of 2017, performance may change a lot after that time. The FeatherCNN speedup is calculated by dividing peak performance achieved at any thread numbers.
 
 **FeatherCNN-F(2x2,3x3)**
+
 |Network| 1 | 2  |4  |8 | 16 | 32 | 64 | 
 |---|---:|---:|---:|---:|---:|---:|---|
 |VGG-16        | 1333 | 697  | 385      | 218 |157   | 117  |  102  |
@@ -78,20 +79,20 @@ We test thread scalability on a dual-socket Huawei D05 server. This server equip
 
 ### Performance on embedded systems
 
-## 2. RK3399 (2 big and 4 little cores, big.little architecture)
+#### RK3399 (2 big and 4 little cores, big.little architecture)
 
 As ARM has a unique big.little architecture for energy saving, to evaluate the adaptation of schduling algortihm and blocking strategies with this big.little archtecture, RK3399 is selected as an widely used embeded developing board for testing. RK3399 has 2 big cores with 1.8GHz, and 4 little cores with 1.4GHz. 
 
-#### 2.1 FeatherCNN
+**FeatherCNN**
 
 |Network| 1 | 2  |1  | 2 | 4 | all  | Memory (MB) |
 |---|---:|---:|---:|---:|---:|---:|---|
-|[VGG16]        | 2268 | 1620 | 6122|3422 | 2269  |  1932   |   904  |
-|[GoogleNet]    | 416  | 250  | 927 |524  |  333  |  294    |   168  |
-|[Resnet-50]    | 857  | 517  | 1834| 1009|671    | 555     |   466  | 
-|[squeezenet]   | 236  | 144  |539  | 315 |  210  |  172    |   404  |
-|[mobilenet]    | 242 |  137  | 487  | 271   | 165   |  153  |   176  |
-|[densenet-121] | 842  | 543  | 1854 | 1050 |  686 |  543    |   111  |
+|VGG-16        | 2268 | 1620 | 6122|3422 | 2269  |  1932   |   904  |
+|GoogleNet    | 416  | 250  | 927 |524  |  333  |  294    |   168  |
+|Resnet-50    | 857  | 517  | 1834| 1009|671    | 555     |   466  | 
+|SqueezeNet   | 236  | 144  |539  | 315 |  210  |  172    |   404  |
+|MobileNet    | 242 |  137  | 487  | 271   | 165   |  153  |   176  |
+|DenseNet-121 | 842  | 543  | 1854 | 1050 |  686 |  543    |   111  |
 
 #### 2.2 Caffe + OpenBLAS
 
