@@ -162,5 +162,5 @@ As ARM has a unique big.little architecture for energy saving, to evaluate the a
 |[Resnet-50]    | 1396  | 753  | 1394     | 757  |5841   | 6108   | 
 |[squeezenet]   | 170  | 116  |172       | 124  | 899   |  782  |
 |[mobilenet]    | x |  x   | x      | - | -    |  -   |
-|[densenet-121] | - | -    | -         | - |   -    |  -   |
+|[densenet-121] | 1223 | 720    | 1189 | 727 |   10970    |  10755   |
 
