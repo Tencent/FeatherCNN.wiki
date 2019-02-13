@@ -35,15 +35,41 @@ The VGG series models run through many unit-stride 3x3 convolution layers (opera
 * Intel Movidius operates at FP16 precision.
 
 ### VGG-16 layer-by-layer benchmark
-We conduct layer-by-layer benchmarks on Samsung S8 and iPhone 7 along with NNPACK.
-We benchmark three FeatherCNN methods: img2col GEMM and Winograd F(2x2,3x3)/F(6x6,3x3), and also NNPACK F(6x6,3x3).
+We conduct VGG-16 layer-by-layer benchmark on Samsung S8 and iPhone 7. We have tested two FeatherCNN compute patterns: IM2COL + GEMM and Winograd F(2x2,3x3)/F(6x6,3x3), against NNPACK Winograd F(6x6,3x3).
+We should note that the NNPACK is called by a small standalone benchmark program in order to eliminate framework overhead. It performs better than Caffe/Caffe2 integrations. 
+
+All the convolution layers use 3x3 filters with unit-stride and unit-paddings. Detailed layer configurations are as follows, where K is **output channels**, C is **input channels**, H is **image height**, W is **image width**:
+
+**VGG-16 conv layer configurations**
+
+|Layer Name | K | C  | H  | W |
+|---|---:|---:|---:|---:|
+|conv1.1|3|64|224|224|
+|conv1.2|64|64|224|224|
+|conv2.1|64|128|112|112|
+|conv2.2|128|128|112|112|
+|conv3.1|128|256|56|56|
+|conv3.2-3.3|256|256|56|56|
+|conv4.1|256|512|28|28|
+|conv4.2-4.3|512|512|28|28|
+|conv5.1-5.3|512|512|14|14|
+
+Performance is measured by GFLOPS, which is _(2.0 * K * C * H * W * 3 * 3) / Time / 1.0e9_. Note that the Winograd algorithm actually conducts less computing operations than standard algorithm, therefore the measured performance is an "effective" performance, which may exceed device compute capability. 
+
+**iPhone7**
+
+[[Images/VGG16-layer-iPhone7-F63.png]]
+
+**Samsung Galaxy S8**
+
+[[Images/VGG16-layer-S8-F63.png]]
 
 
 ### Thread Scalability on many-core Arm servers
 
 We test thread scalability on a dual-socket Huawei D05 server. This server equips with 64 Cortex-A72 cores integrated in two Hi1616 SOCs. The cores are connected via token-rings on each SOC. Every two cores share their L2 cache. We are told that the L2 cache bandwidth is insufficient for two concurrent cores. Therefore, peak performance usually comes at 32 threads. We have tested our work, Caffe + OpenBLAS and Caffe2 + Eigen. The test was finished by the end of 2017, performance may change a lot after that time. The FeatherCNN speedup is calculated by dividing peak performance achieved at any thread numbers.
 
-**FeatherCNN-F(2x2,3x3)**
+**Average inference time (ms) - FeatherCNN-F(2x2,3x3)**
 
 |Network| 1 | 2  |4  |8 | 16 | 32 | 64 | 
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -55,7 +81,7 @@ We test thread scalability on a dual-socket Huawei D05 server. This server equip
 |DenseNet-121 | 517  |273   | 156      |98   | 113  | 160  | 331   |
 
 
-**Caffe + OpenBLAS**
+**Average inference time (ms) - Caffe + OpenBLAS**
 
 |Network| 1 | 2  |4  |8 | 16 | 32 | 64 | FeatherCNN Speedup | 
 |---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -67,7 +93,7 @@ We test thread scalability on a dual-socket Huawei D05 server. This server equip
 |DenseNet-121  | 865  | 593  | 438	 | 373 | 354 | 655  | 856 |  3.08|
 
 
-**Caffe2 + Eigen**
+**Average inference time (ms) - Caffe2 + Eigen**
 
 |Network| 1 | 2  |4  |8 | 16 | 32 | 64 | FeatherCNN Speedup | 
 |---|---:|---:|---:|---:|---:|---:|---:|---|
