@@ -159,7 +159,7 @@ As ARM has a unique big.little architecture for energy saving, to evaluate the a
 |---|---:|---:|---:|---:|---:|---|
 |[VGG16]        | x  | x  | -     |- | -  |  -  |
 |[GoogleNet]    | x  | x | -       |-  |  -  |  -  |
-|[Resnet-50]    | x  | x  | -     | -  |-   | -   | 
+|[Resnet-50]    | 1396  | 753  | 1394     | 757  |5841   | 6108   | 
 |[squeezenet]   | 170  | 116  |172       | 124  | 899   |  782  |
 |[mobilenet]    | x |  x   | x      | - | -    |  -   |
 |[densenet-121] | - | -    | -         | - |   -    |  -   |
