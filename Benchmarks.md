@@ -157,10 +157,10 @@ As ARM has a unique big.little architecture for energy saving, to evaluate the a
 #### 4.2 Caffe2 + NNPACK 
 |Network| 1 | 2  |1  | 2 | 4 | all  |
 |---|---:|---:|---:|---:|---:|---|
-|[VGG16]        | x  | x  | -     |- | -  |  -  |
+|[VGG16]        | 5876  |  3569 | -     |- | -  |  -  |
 |[GoogleNet]    | 816 |  560   | 757      | 524 |   4363  |  4313   |
 |[Resnet-50]    | 1396  | 753  | 1394     | 757  |5841   | 6108   | 
 |[squeezenet]   | 170  | 116  |172       | 124  | 899   |  782  |
-|[mobilenet]    | 57671 |  -   | -      | - |     |  -   |
+|[mobilenetV2]    | 57671 |  -   | -      | - |     |  -   |
 |[densenet-121] | 1223 | 720    | 1189 | 727 |   10970    |  10755   |
 
