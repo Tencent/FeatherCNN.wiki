@@ -110,7 +110,7 @@ Embedded systems usually adopt energy efficient core designs and low-power memor
 |---|---:|---:|
 |Rasp Pi 3B| 4 Cortex-A53 @ 1.2GHz |2GB|
 |RK3399|2 Cortex-A72 @ 1.8 GHz + 4 Cortex-A53 @ 1.4GHz|4GB|
-|Nvidia TX2|2 Denvor @ GHz + 4 Cortex-A57 @ GHz|4GB|
+|Nvidia TX2|2 Denvor @ GHz + 4 Cortex-A57 @ GHz|8GB|
 
 As some chips build big.Little architecture for energy efficiency, we first run benchmarks on the "big" cores, then "Little" cores, and finally enable all cores. Performance usually catches its peak with all "big" cores. "Little" cores doesn't help much as the scheduling overhead diminishes the benefits of extra compute capability.  
 
@@ -128,9 +128,10 @@ The benchmark results are as follows, all data are inference time measured in mi
 |DenseNet-121 | 630   | 396 | 459      |
 
 **Raspberry Pi 3B - Caffe + OpenBLAS**
+Waiting for test
 
 **Raspberry Pi 3B - Caffe2 + Eigen** 
-
+Waiting for test
 
 **RK3399 - FeatherCNN**
 
@@ -144,8 +145,10 @@ The benchmark results are as follows, all data are inference time measured in mi
 |DenseNet-121 | 842  | 543  | 1854 | 1050 |  686 |  543    |   111  |
 
 **RK3399 - Caffe + OpenBLAS**
+Waiting for test
 
 **RK3399 - Caffe2 + Eigen**
+Waiting for test
 
 **Nvidia TX2 - FeatherCNN**
 
