@@ -131,7 +131,7 @@ The benchmark results are as follows, all data are inference time measured in mi
 
 Waiting for test
 
-**Raspberry Pi 3B - Caffe2 + Eigen** 
+**Raspberry Pi 3B - Caffe2 + NNPACK** 
 
 Waiting for test
 
