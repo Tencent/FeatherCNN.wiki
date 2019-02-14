@@ -67,6 +67,7 @@ Performance is measured by GFLOPS, which is _(2.0 * K * C * H * W * 3 * 3) / Tim
 
 ### 4. Thread Scalability on many-core Arm servers
 
+#### 4.1 Huawei D05 server
 We test thread scalability on a dual-socket Huawei D05 server. This server equips with 64 Cortex-A72 cores integrated in two Hi1616 SOCs. The two cores are connected via token-rings on each SOC. Each cores has 48kB L1-Instruction and 32kB L1-Data cache, Every four cores share 1MB L2 cache and all cores share 32MB L3 cache. We are told that the L2 cache bandwidth is insufficient for four concurrent cores. Therefore, peak performance usually comes at 32 threads. We have tested our work, Caffe + OpenBLAS and Caffe2 + Eigen. The test was finished by the end of 2017, performance may change a lot after that time. The FeatherCNN speedup is calculated by dividing best peak performance achieved at any thread numbers.
 
 **Average inference time (ms) - FeatherCNN-F(2x2,3x3)**
@@ -103,7 +104,7 @@ We test thread scalability on a dual-socket Huawei D05 server. This server equip
 |SqueezeNet   | 91   | 65   |	55       | 87  | 221 |  628  | 723 |     1.25|
 |MobileNet    | 174  | 139  | 110      | 90  | 110 | 	171  |	592 |    2.65|
 
-### Embedded systems
+#### 4.2 Embedded systems
 Embedded systems usually adopt energy efficient core designs and low-power memory systems, which indicates low floating-point compute capability as well as small memory bandwidth. We have run benchmarks on three embedded development boards: the Raspberry Pi 3B, Firefly RK3399 and Nvidia Tegra X2, whose specifications can be found in the following table.
 
 |Device Name |  Core Specs | Mem Cap. |
