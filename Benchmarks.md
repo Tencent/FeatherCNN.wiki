@@ -128,9 +128,11 @@ The benchmark results are as follows, all data are inference time measured in mi
 |DenseNet-121 | 630   | 396 | 459      |
 
 **Raspberry Pi 3B - Caffe + OpenBLAS**
+
 Waiting for test
 
 **Raspberry Pi 3B - Caffe2 + Eigen** 
+
 Waiting for test
 
 **RK3399 - FeatherCNN**
@@ -145,9 +147,11 @@ Waiting for test
 |DenseNet-121 | 842  | 543  | 1854 | 1050 |  686 |  543    |   111  |
 
 **RK3399 - Caffe + OpenBLAS**
+
 Waiting for test
 
 **RK3399 - Caffe2 + Eigen**
+
 Waiting for test
 
 **Nvidia TX2 - FeatherCNN**
