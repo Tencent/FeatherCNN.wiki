@@ -103,13 +103,36 @@ We test thread scalability on a dual-socket Huawei D05 server. This server equip
 |SqueezeNet   | 91   | 65   |	55       | 87  | 221 |  628  | 723 |     1.25|
 |MobileNet    | 174  | 139  | 110      | 90  | 110 | 	171  |	592 |    2.65|
 
-### Performance on embedded systems
+### Embedded systems
+Embedded systems usually adopt energy efficient core designs and low-power memory systems, which indicates low floating-point compute capability as well as small memory bandwidth. We have run benchmarks on three embedded development boards: the Raspberry Pi 3B, Firefly RK3399 and Nvidia Tegra X2, whose specifications can be found in the following table.
 
-#### RK3399 (2 big and 4 little cores, big.little architecture)
+|Device Name |  Core Specs | Mem Cap. |
+|---|---:|---:|
+|Rasp Pi 3B| 4 Cortex-A53 @ 1.2GHz |2 GB|
+|RK3399|2 Cortex-A72 @ 1.8 GHz + 4 Cortex-A53 @ 1.4GHz|4GB|
+|Nvidia TX2|2 Denvor @ GHz + 4 Cortex-A57 @ GHz|4GB|
 
-As ARM has a unique big.little architecture for energy saving, to evaluate the adaptation of schduling algortihm and blocking strategies with this big.little archtecture, RK3399 is selected as an widely used embeded developing board for testing. RK3399 has 2 big cores with 1.8GHz, and 4 little cores with 1.4GHz. 
+As some chips build big.Little architecture for energy efficiency, we first run benchmarks on the "big" cores, then "Little" cores, and finally enable all cores. Performance usually catches its peak with all "big" cores. "Little" cores doesn't help much as the scheduling overhead diminishes the benefits of extra compute capability.  
 
-**FeatherCNN**
+The benchmark results are as follows:
+
+**Raspberry Pi 3B - FeatherCNN**
+
+|Network| 1 | 2  | 4 | 
+|---|---:|---:|---|
+|VGG-16        | -    | -    |  -      |
+|GoogleNet    | 1058 | 642  | 809      |
+|ResNet-50    | 2107 | 1255 | 1540     |
+|SqueezeNet   | 638  | 399  | 501      |
+|MobileNet    | 451  |  275 | 206      | 
+|DenseNet-121 | 630   | 396 | 459      |
+
+**Raspberry Pi 3B - Caffe + OpenBLAS**
+
+**Raspberry Pi 3B - Caffe2 + Eigen** 
+
+
+**RK3399 - FeatherCNN**
 
 |Network| 1 | 2  |1  | 2 | 4 | all  | Memory (MB) |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -120,47 +143,29 @@ As ARM has a unique big.little architecture for energy saving, to evaluate the a
 |MobileNet    | 242 |  137  | 487  | 271   | 165   |  153  |   176  |
 |DenseNet-121 | 842  | 543  | 1854 | 1050 |  686 |  543    |   111  |
 
-#### 2.2 Caffe + OpenBLAS
+**RK3399 - Caffe + OpenBLAS**
 
-#### 2.3 Caffe2 + Eigen 
+**RK3399 - Caffe2 + Eigen**
 
+**Nvidia TX2 - FeatherCNN**
 
-## 3. Raspberry Pi 3 (4 A53 cores)
-#### 3.1 FeatherCNN
-
-|Network| 1 | 2  | 4 | 
-|---|---:|---:|---|
-|[VGG16]        | -    | -    |  -       |
-|[GoogleNet]    | 1058 | 642  | 809      |
-|[Resnet-50]    | 2107 | 1255 | 1540     |
-|[squeezenet]   | 638  | 399  | 501      |
-|[mobilenet]    | 451  |  275 | 206	 | 
-|[densenet-121] | 630   | 396 | 459      |
-
-#### 3.2 Caffe + OpenBLAS
-
-#### 3.3 Caffe2 + Eigen 
-
-
-### 4. TX2 (2 big and 4 little cores, big.little architecture)
-#### 4.1 FeatherCNN 
 |Network| 1 | 2  |1  | 2 | 4 | all  |
 |---|---:|---:|---:|---:|---:|---|
-|[VGG16]        | 1325 | 706  | 2540     |1507 | 1226  |  844  |
-|[GoogleNet]    | 274  | 146 | 366       |206  |  127  |  105  |
-|[Resnet-50]    | 480  | 266  | 759     | 417  |261    | 215   | 
-|[squeezenet]   | 88   | 115  |73       | 61   | 204   |  153  |
-|[mobilenet]    | 156 |  87   | 211      | 116 | 68    |  56   |
-|[densenet-121] | -    | -    | -         | - |   -    |  -   |
+|VGG-16        | 1325 | 706  | 2540     |1507 | 1226  |  844  |
+|GoogleNet    | 274  | 146 | 366       |206  |  127  |  105  |
+|ResNet-50    | 480  | 266  | 759     | 417  |261    | 215   | 
+|SqueezeNet   | 88   | 115  |73       | 61   | 204   |  153  |
+|MobileNet    | 156 |  87   | 211      | 116 | 68    |  56   |
+|DenseNet-121 | -    | -    | -         | - |   -    |  -   |
 
 
-#### 4.2 Caffe2 + NNPACK 
+**Nvidia TX2 - Caffe2 + NNPACK** 
+
 |Network| 1 | 2  |1  | 2 | 4 | all  |
 |---|---:|---:|---:|---:|---:|---|
-|[VGG16]        | 5876  |  3569 | 5900     | 3587 | 6253  |  5602  |
-|[GoogleNet]    | 816 |  560   | 757      | 524 |   4363  |  4313   |
-|[Resnet-50]    | 1396  | 753  | 1394     | 757  |5841   | 6108   | 
-|[squeezenet]   | 170  | 116  |172       | 124  | 899   |  782  |
-|[mobilenetV2]    | 57671 |  -   | -      | - |     |  -   |
-|[densenet-121] | 1223 | 720    | 1189 | 727 |   10970    |  10755   |
-
+|VGG-16        | 5876  |  3569 | 5900     | 3587 | 6253  |  5602  |
+|GoogleNet    | 816 |  560   | 757      | 524 |   4363  |  4313   |
+|ResNet-50    | 1396  | 753  | 1394     | 757  |5841   | 6108   | 
+|SqueezeNet   | 170  | 116  |172       | 124  | 899   |  782  |
+|MobileNet-V2    | 57671 |  -   | -      | - |     |  -   |
+|DenseNet-121 | 1223 | 720 | 1189 | 727 |   10970    |  10755   |
