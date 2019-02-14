@@ -21,7 +21,7 @@ The VGG series models run through many unit-stride 3x3 convolution layers (opera
 
 **Table1: Avg. inference time (ms) on Arm-based CPUs.**
 
-|Devices\Cores | 1 | 2  |4  |8 | GPU |
+|Devices/Cores | 1 | 2  |4  |8 | GPU |
 |---|---:|---:|---:|---:|---:|
 |Galaxy S8        | 925  |630   | 489     |  |   | 	 
 |iPhone 7       | 374  | 284  | 	   |     |   | 	  
@@ -71,7 +71,7 @@ We test thread scalability on a dual-socket Huawei D05 server. This server equip
 
 **Average inference time (ms) - FeatherCNN-F(2x2,3x3)**
 
-|Network| 1 | 2  |4  |8 | 16 | 32 | 64 | 
+|Network / #Cores| 1 | 2  |4  |8 | 16 | 32 | 64 | 
 |---|---:|---:|---:|---:|---:|---:|---|
 |VGG-16        | 1333 | 697  | 385      | 218 |157   | 117  |  102  |
 |GoogleNet    | 333	| 210 | 154	 |125  |126   |151   | 230   |
@@ -83,7 +83,7 @@ We test thread scalability on a dual-socket Huawei D05 server. This server equip
 
 **Average inference time (ms) - Caffe + OpenBLAS**
 
-|Network| 1 | 2  |4  |8 | 16 | 32 | 64 | FeatherCNN Speedup | 
+|Network / #Cores| 1 | 2  |4  |8 | 16 | 32 | 64 | FeatherCNN Speedup | 
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 |VGG-16        | 3329 | 2227 |	1443 | 1108| 1137|2109  |   3721|  10.86 |
 |GoogleNet     | 1028 | 929  | 861	 | 831 | 822 | 848  | 857 |  13.7|
@@ -95,7 +95,7 @@ We test thread scalability on a dual-socket Huawei D05 server. This server equip
 
 **Average inference time (ms) - Caffe2 + Eigen**
 
-|Network| 1 | 2  |4  |8 | 16 | 32 | 64 | FeatherCNN Speedup | 
+|Network / #Cores| 1 | 2  |4  |8 | 16 | 32 | 64 | FeatherCNN Speedup | 
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 |VGG-16        | 3267 | 2173 |	1550	 | 1310|1385 | 	1323 |	1401 | 12.84 |
 |GoogleNet    | 351  | 347  |	267      | 306 | 894 | 	2422 | 3938  |   4.45|
@@ -118,7 +118,7 @@ The benchmark results are as follows, all data are inference time measured in mi
 
 **Raspberry Pi 3B - FeatherCNN**
 
-|Network| 1 | 2  | 4 | 
+|Network / #Cores| 1 | 2  | 4 | 
 |---|---:|---:|---|
 |VGG-16        | -    | -    |  -      |
 |GoogleNet    | 1058 | 642  | 809      |
@@ -134,7 +134,7 @@ The benchmark results are as follows, all data are inference time measured in mi
 
 **RK3399 - FeatherCNN**
 
-|Network| 1 | 2  |1  | 2 | 4 | all  | Memory (MB) |
+|Network / #Cores| 1 | 2  |1  | 2 | 4 | all  | Memory (MB) |
 |---|---:|---:|---:|---:|---:|---:|---|
 |VGG-16        | 2268 | 1620 | 6122|3422 | 2269  |  1932   |   904  |
 |GoogleNet    | 416  | 250  | 927 |524  |  333  |  294    |   168  |
@@ -149,7 +149,7 @@ The benchmark results are as follows, all data are inference time measured in mi
 
 **Nvidia TX2 - FeatherCNN**
 
-|Network| 1 | 2  |1  | 2 | 4 | all  |
+|Network / #Cores| 1 | 2  |1  | 2 | 4 | all  |
 |---|---:|---:|---:|---:|---:|---|
 |VGG-16        | 1325 | 706  | 2540     |1507 | 1226  |  844  |
 |GoogleNet    | 274  | 146 | 366       |206  |  127  |  105  |
@@ -161,7 +161,7 @@ The benchmark results are as follows, all data are inference time measured in mi
 
 **Nvidia TX2 - Caffe2 + NNPACK** 
 
-|Network| 1 | 2  |1  | 2 | 4 | all  |
+|Network / #Cores| 1 | 2  |1  | 2 | 4 | all  |
 |---|---:|---:|---:|---:|---:|---|
 |VGG-16        | 5876  |  3569 | 5900     | 3587 | 6253  |  5602  |
 |GoogleNet    | 816 |  560   | 757      | 524 |   4363  |  4313   |
