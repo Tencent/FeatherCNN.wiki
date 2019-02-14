@@ -1,7 +1,7 @@
 # Benchmarks
 ## Arm Architectures -- Cellphones, Servers and Embedded boards
 
-### Test bed settings
+### 1. Test bed settings
 We evaluate performance with 5 widely-used models: VGG-16, GoogleNet (Inception-V1), ResNet-50, MobileNet V1, SqueezeNet and DenseNet-121, respectively. Our testbed has 6 different ARM devices, including 2 cellphones, 2 server-class processors and 2 embedded dev boards, whose specifications can be found in the following table. All results are averaged from 20 consecutive runs. 
 
 **Table1: Specifications**
@@ -15,7 +15,7 @@ We evaluate performance with 5 widely-used models: VGG-16, GoogleNet (Inception-
 |RK3399      | RK3399           | 2 @ 1.8Ghz + 4 @ 1.40GHz  | Cortex-A72 |  2GB   | Debian       | 6.05W |
 |Raspberry Pi3      | Broadcom BCM2837  | 4 @ 1.2Ghz               | Cortex-A53 |  1GB   | Ubuntu 16.04 | ~5W   |
 
-### VGG-16 end-to-end benchmark
+### 2. VGG-16 end-to-end benchmark
 
 The VGG series models run through many unit-stride 3x3 convolution layers (operators), therefore can be perfectly accelerated by the Winograd algorithm. We use VGG-16 as reference model to evaluate our Winograd implementation performance.
 
@@ -34,7 +34,7 @@ The VGG series models run through many unit-stride 3x3 convolution layers (opera
 |Intel Movidius*  | |     | 812    |      |       |  
 * Intel Movidius operates at FP16 precision.
 
-### VGG-16 layer-by-layer benchmark
+### 3. VGG-16 layer-by-layer benchmark
 We conduct VGG-16 layer-by-layer benchmark on Samsung S8 and iPhone 7. We have tested two FeatherCNN compute patterns: IM2COL + GEMM and Winograd F(2x2,3x3)/F(6x6,3x3), against NNPACK Winograd F(6x6,3x3).
 We should note that the NNPACK is called by a small standalone benchmark program in order to eliminate framework overhead. It performs better than Caffe/Caffe2 integrations. 
 
@@ -65,7 +65,7 @@ Performance is measured by GFLOPS, which is _(2.0 * K * C * H * W * 3 * 3) / Tim
 [[Images/VGG16-layer-S8-F63.png]]
 
 
-### Thread Scalability on many-core Arm servers
+### 4. Thread Scalability on many-core Arm servers
 
 We test thread scalability on a dual-socket Huawei D05 server. This server equips with 64 Cortex-A72 cores integrated in two Hi1616 SOCs. The cores are connected via token-rings on each SOC. Every two cores share their L2 cache. We are told that the L2 cache bandwidth is insufficient for two concurrent cores. Therefore, peak performance usually comes at 32 threads. We have tested our work, Caffe + OpenBLAS and Caffe2 + Eigen. The test was finished by the end of 2017, performance may change a lot after that time. The FeatherCNN speedup is calculated by dividing peak performance achieved at any thread numbers.
 
