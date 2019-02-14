@@ -146,13 +146,7 @@ Waiting for test
 |MobileNet    | 242 |  137  | 487  | 271   | 165   |  153  |   176  |
 |DenseNet-121 | 842  | 543  | 1854 | 1050 |  686 |  543    |   111  |
 
-**RK3399 - Caffe + OpenBLAS**
 
-Waiting for test
-
-**RK3399 - Caffe2 + Eigen**
-
-Waiting for test
 
 **Nvidia TX2 - FeatherCNN**
 
