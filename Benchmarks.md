@@ -114,7 +114,7 @@ Embedded systems usually adopt energy efficient core designs and low-power memor
 
 As some chips build big.Little architecture for energy efficiency, we first run benchmarks on the "big" cores, then "Little" cores, and finally enable all cores. Performance usually catches its peak with all "big" cores. "Little" cores doesn't help much as the scheduling overhead diminishes the benefits of extra compute capability.  
 
-The benchmark results are as follows:
+The benchmark results are as follows, all data are inference time measured in milliseconds:
 
 **Raspberry Pi 3B - FeatherCNN**
 
