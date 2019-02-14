@@ -108,7 +108,7 @@ Embedded systems usually adopt energy efficient core designs and low-power memor
 
 |Device Name |  Core Specs | Mem Cap. |
 |---|---:|---:|
-|Rasp Pi 3B| 4 Cortex-A53 @ 1.2GHz |2 GB|
+|Rasp Pi 3B| 4 Cortex-A53 @ 1.2GHz |2GB|
 |RK3399|2 Cortex-A72 @ 1.8 GHz + 4 Cortex-A53 @ 1.4GHz|4GB|
 |Nvidia TX2|2 Denvor @ GHz + 4 Cortex-A57 @ GHz|4GB|
 
